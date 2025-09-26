@@ -17,7 +17,7 @@ import com.example.myapplication.databinding.ActivityMainBinding;
 
 import android.view.Menu;
 import android.view.MenuItem;
-
+//commentaire de kenan
 public class MainActivity extends AppCompatActivity {
 
     private AppBarConfiguration appBarConfiguration;
