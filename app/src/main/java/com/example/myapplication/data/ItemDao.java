@@ -1,0 +1,30 @@
+package com.example.myapplication.data;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface ItemDao {
+
+    @Query("SELECT * FROM items WHERE association = :association ORDER BY dateAddedEpochMs DESC")
+    LiveData<List<Item>> getItemsForAssociation(AssociationType association);
+
+    @Insert
+    long insert(Item item);
+
+    @Update
+    int update(Item item);
+
+    @Delete
+    int delete(Item item);
+
+    // Utilitaire pour nettoyer d’anciennes données (si jamais)
+    @Query("DELETE FROM items WHERE association IS NULL")
+    int deleteItemsWithUnknownAssociation();
+}

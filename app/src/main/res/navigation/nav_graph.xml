@@ -5,12 +5,11 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
-    <!-- HOME -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.myapplication.HomeFragment"
         android:label="Accueil"
-        tools:layout="@layout/fragment_home">
+        tools:layout="@layout/fragment_home" >
         <action
             android:id="@+id/action_homeFragment_to_jeuxVideoFragment"
             app:destination="@id/jeuxVideoFragment" />
@@ -24,14 +23,14 @@
         android:id="@+id/jeuxVideoFragment"
         android:name="com.example.myapplication.JeuxVideoFragment"
         android:label="Jeux Vidéo"
-        tools:layout="@layout/fragment_jeux_video" />
+        tools:layout="@layout/fragment_association" />
 
     <!-- Lecture -->
     <fragment
         android:id="@+id/lectureFragment"
         android:name="com.example.myapplication.LectureFragment"
         android:label="Lecture"
-        tools:layout="@layout/fragment_lecture" />
+        tools:layout="@layout/fragment_association" />
 
     <!-- Réservation -->
     <fragment
@@ -46,5 +45,4 @@
         android:name="com.example.myapplication.SettingsFragment"
         android:label="Paramètres"
         tools:layout="@layout/fragment_settings" />
-
 </navigation>
