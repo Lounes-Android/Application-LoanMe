@@ -6,7 +6,9 @@
     android:layout_marginBottom="14dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="6dp"
-    android:foreground="?attr/selectableItemBackground">
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -68,13 +70,5 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- (option) bouton réserver/supprimer à droite -->
-        <ImageButton
-            android:id="@+id/btnMore"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="actions"
-            android:src="@android:drawable/ic_menu_more"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

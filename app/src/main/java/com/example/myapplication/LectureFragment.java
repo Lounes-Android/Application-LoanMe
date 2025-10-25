@@ -41,11 +41,14 @@ public class LectureFragment extends Fragment {
         ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Lecture");
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_lecture);
 
+        //couleur bandeau
+        v.findViewById(R.id.bandeauLayout).setBackgroundColor(android.graphics.Color.parseColor("#F4D9A1"));
+
         RecyclerView rv = v.findViewById(R.id.recyclerAssoc);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new AssociationItemAdapter(new AssociationItemAdapter.Listener() {
             @Override public void onItemClick(Item item) {}
-            @Override public void onMoreClick(Item item, View anchor) {}
+
             @Override public void onToggleAvailability(Item item) {
                 item.available = !item.available;
                 vm.update(item);

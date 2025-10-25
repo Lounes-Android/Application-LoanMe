@@ -4,7 +4,6 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -22,13 +21,11 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
     public interface Listener {
         void onItemClick(Item item);
-        void onMoreClick(Item item, View anchor);
-        void onToggleAvailability(Item item); // si tu veux un toggle plus tard
+        void onToggleAvailability(Item item); // si tu veux l’utiliser plus tard
     }
 
     private final Listener listener;
     private final List<Item> data = new ArrayList<>();
-    // Palette pastel (cycle)
     private final String[] pastel = new String[] { "#D8CCFF", "#F7DEB5", "#AEEFD1", "#FFD6E7", "#CDEBFF" };
 
     public AssociationItemAdapter(Listener listener) {
@@ -43,7 +40,8 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
     @NonNull @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.row_association_item, parent, false);
+        View v = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.row_association_item, parent, false);
         return new VH(v);
     }
 
@@ -51,10 +49,8 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
     public void onBindViewHolder(@NonNull VH h, int pos) {
         Item it = data.get(pos);
 
-        // Jaquette : si plus tard tu as des URLs, on mettra Glide/Picasso. Ici drawable par défaut.
         h.title.setText(it.title);
 
-        // Pastille + texte selon disponibilité
         if (it.available) {
             h.dot.setImageResource(R.drawable.dot_green);
             h.status.setText("DISPONIBLE");
@@ -65,13 +61,11 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
             h.status.setTextColor(Color.parseColor("#E53935"));
         }
 
-        // Couleur de fond pastel
         int color = Color.parseColor(pastel[pos % pastel.length]);
         ((CardView) h.itemView).setCardBackgroundColor(color);
 
-        // Clicks
+        // 👉 Toute la carte est cliquable (ripple via android:foreground dans le XML)
         h.itemView.setOnClickListener(v -> listener.onItemClick(it));
-        h.more.setOnClickListener(v -> listener.onMoreClick(it, h.more));
     }
 
     @Override
@@ -80,7 +74,6 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
     static class VH extends RecyclerView.ViewHolder {
         ImageView cover, dot;
         TextView title, status;
-        ImageButton more;
 
         VH(@NonNull View itemView) {
             super(itemView);
@@ -88,7 +81,6 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
             title  = itemView.findViewById(R.id.txtTitle);
             status = itemView.findViewById(R.id.txtStatus);
             dot    = itemView.findViewById(R.id.dotStatus);
-            more   = itemView.findViewById(R.id.btnMore);
         }
     }
 }

@@ -45,7 +45,7 @@ public class JeuxVideoFragment extends Fragment {
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new AssociationItemAdapter(new AssociationItemAdapter.Listener() {
             @Override public void onItemClick(Item item) {}
-            @Override public void onMoreClick(Item item, View anchor) {}
+
             @Override public void onToggleAvailability(Item item) {
                 item.available = !item.available;
                 vm.update(item);
