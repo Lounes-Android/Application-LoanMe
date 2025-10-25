@@ -9,7 +9,7 @@
         android:id="@+id/homeFragment"
         android:name="com.example.myapplication.HomeFragment"
         android:label="Accueil"
-        tools:layout="@layout/fragment_home" >
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_jeuxVideoFragment"
             app:destination="@id/jeuxVideoFragment" />
@@ -18,31 +18,38 @@
             app:destination="@id/lectureFragment" />
     </fragment>
 
-    <!-- Jeux Vidéo -->
     <fragment
         android:id="@+id/jeuxVideoFragment"
         android:name="com.example.myapplication.JeuxVideoFragment"
         android:label="Jeux Vidéo"
         tools:layout="@layout/fragment_association" />
 
-    <!-- Lecture -->
     <fragment
         android:id="@+id/lectureFragment"
         android:name="com.example.myapplication.LectureFragment"
         android:label="Lecture"
         tools:layout="@layout/fragment_association" />
 
-    <!-- Réservation -->
     <fragment
         android:id="@+id/reservationFragment"
         android:name="com.example.myapplication.ReservationFragment"
         android:label="Réservation"
         tools:layout="@layout/fragment_reservation" />
 
-    <!-- Paramètres -->
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.example.myapplication.SettingsFragment"
         android:label="Paramètres"
         tools:layout="@layout/fragment_settings" />
+
+    <!-- Détail d’un item -->
+    <fragment
+        android:id="@+id/itemDetailFragment"
+        android:name="com.example.myapplication.ItemDetailFragment"
+        android:label="Détail"
+        tools:layout="@layout/fragment_item_detail">
+        <argument
+            android:name="itemId"
+            app:argType="long" />
+    </fragment>
 </navigation>

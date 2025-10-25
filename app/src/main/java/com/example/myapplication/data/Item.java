@@ -10,14 +10,22 @@ public class Item {
 
     public String title;
     public boolean available;
-    public long dateAddedEpochMs;  // stocké en long pour la simplicité
+    public long dateAddedEpochMs;
+    public AssociationType association;
 
-    public AssociationType association; // enum (converti via TypeConverter)
+    // ✅ Nouveaux champs
+    public String imageResName;     // ex: "cover_gta_v" (nom d’un drawable) — peut être null
+    public String info;             // "PS5" (plateforme) OU "Pocket" (éditeur)
+    public String description;      // texte long
 
-    public Item(String title, boolean available, long dateAddedEpochMs, AssociationType association) {
+    public Item(String title, boolean available, long dateAddedEpochMs, AssociationType association,
+                String imageResName, String info, String description) {
         this.title = title;
         this.available = available;
         this.dateAddedEpochMs = dateAddedEpochMs;
         this.association = association;
+        this.imageResName = imageResName;
+        this.info = info;
+        this.description = description;
     }
 }

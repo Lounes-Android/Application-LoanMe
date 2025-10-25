@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -28,12 +29,14 @@ public class LectureFragment extends Fragment {
     private AssociationItemAdapter adapter;
     private final List<Item> cache = new ArrayList<>();
 
-    @Nullable @Override
+    @Nullable
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_association, container, false);
     }
 
-    @Override public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
+    @Override
+    public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
 
         vm = new ViewModelProvider(requireActivity()).get(ItemsViewModel.class);
@@ -41,15 +44,25 @@ public class LectureFragment extends Fragment {
         ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Lecture");
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_lecture);
 
-        //couleur bandeau
-        v.findViewById(R.id.bandeauLayout).setBackgroundColor(android.graphics.Color.parseColor("#F4D9A1"));
+        // Couleur du bandeau Lecture (assure-toi que fragment_association.xml a android:id="@+id/bandeauLayout")
+        v.findViewById(R.id.bandeauLayout)
+                .setBackgroundColor(android.graphics.Color.parseColor("#F4D9A1"));
 
         RecyclerView rv = v.findViewById(R.id.recyclerAssoc);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new AssociationItemAdapter(new AssociationItemAdapter.Listener() {
-            @Override public void onItemClick(Item item) {}
 
-            @Override public void onToggleAvailability(Item item) {
+        adapter = new AssociationItemAdapter(new AssociationItemAdapter.Listener() {
+            @Override
+            public void onItemClick(Item item) {
+                // 👉 Navigation vers la page détail avec l'id de l'item
+                Bundle b = new Bundle();
+                b.putLong("itemId", item.id);
+                NavHostFragment.findNavController(LectureFragment.this)
+                        .navigate(R.id.itemDetailFragment, b);
+            }
+
+            @Override
+            public void onToggleAvailability(Item item) {
                 item.available = !item.available;
                 vm.update(item);
             }
@@ -70,7 +83,9 @@ public class LectureFragment extends Fragment {
                 if (TextUtils.isEmpty(q)) { adapter.submitList(new ArrayList<>(cache)); return; }
                 String p = q.toLowerCase().trim();
                 List<Item> out = new ArrayList<>();
-                for (Item it : cache) if (it.title != null && it.title.toLowerCase().contains(p)) out.add(it);
+                for (Item it : cache) {
+                    if (it.title != null && it.title.toLowerCase().contains(p)) out.add(it);
+                }
                 adapter.submitList(out);
             }
         });

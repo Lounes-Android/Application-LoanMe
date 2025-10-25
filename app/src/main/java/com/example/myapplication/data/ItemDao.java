@@ -15,6 +15,12 @@ public interface ItemDao {
     @Query("SELECT * FROM items WHERE association = :association ORDER BY dateAddedEpochMs DESC")
     LiveData<List<Item>> getItemsForAssociation(AssociationType association);
 
+    @Query("SELECT * FROM items WHERE id = :id LIMIT 1")
+    LiveData<Item> getById(long id);
+
+    @Query("SELECT COUNT(*) FROM items")
+    int count();  // 👈 nouveau
+
     @Insert
     long insert(Item item);
 
@@ -24,7 +30,6 @@ public interface ItemDao {
     @Delete
     int delete(Item item);
 
-    // Utilitaire pour nettoyer d’anciennes données (si jamais)
     @Query("DELETE FROM items WHERE association IS NULL")
     int deleteItemsWithUnknownAssociation();
 }
