@@ -13,17 +13,21 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.myapplication.data.AssociationType;
 import com.example.myapplication.data.Item;
 import com.example.myapplication.ui.ItemsViewModel;
-import com.example.myapplication.ui.ReservationAdapter;
+import com.example.myapplication.ui.ReservationGroupedAdapter;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 public class ReservationFragment extends Fragment {
 
     private ItemsViewModel vm;
-    private ReservationAdapter adapter;
+    private ReservationGroupedAdapter adapter;
     private View emptyView;
 
     @Nullable @Override
@@ -39,9 +43,8 @@ public class ReservationFragment extends Fragment {
 
         RecyclerView rv = v.findViewById(R.id.recyclerReserved);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ReservationAdapter(new ReservationAdapter.Listener() {
+        adapter = new ReservationGroupedAdapter(new ReservationGroupedAdapter.Listener() {
             @Override public void onItemClick(Item item) {
-                // Ouvrir la page détail
                 Bundle b = new Bundle();
                 b.putLong("itemId", item.id);
                 NavHostFragment.findNavController(ReservationFragment.this)
@@ -56,8 +59,38 @@ public class ReservationFragment extends Fragment {
 
         vm.reservedItems().observe(getViewLifecycleOwner(), list -> {
             updateEmpty(list);
-            adapter.submitList(list);
+            adapter.submitRows(buildGroupedRows(list));
         });
+    }
+
+    /** Construit la liste [HEADER, ITEM*, HEADER, ITEM*] */
+    private List<ReservationGroupedAdapter.Row> buildGroupedRows(List<Item> all) {
+        List<ReservationGroupedAdapter.Row> rows = new ArrayList<>();
+        if (all == null || all.isEmpty()) return rows;
+
+        // Séparer par association
+        List<Item> jeux = new ArrayList<>();
+        List<Item> livres = new ArrayList<>();
+        for (Item it : all) {
+            if (it.association == AssociationType.JEUX_VIDEO) jeux.add(it);
+            else if (it.association == AssociationType.LECTURE) livres.add(it);
+        }
+
+        // Trier chaque groupe par date décroissante (plus récents en premier)
+        Comparator<Item> byDateDesc = (a,b) -> Long.compare(b.dateAddedEpochMs, a.dateAddedEpochMs);
+        Collections.sort(jeux, byDateDesc);
+        Collections.sort(livres, byDateDesc);
+
+        // Concaténer avec headers si non vides
+        if (!jeux.isEmpty()) {
+            rows.add(ReservationGroupedAdapter.Row.header("Jeux Vidéo"));
+            for (Item it : jeux) rows.add(ReservationGroupedAdapter.Row.item(it));
+        }
+        if (!livres.isEmpty()) {
+            rows.add(ReservationGroupedAdapter.Row.header("Lecture"));
+            for (Item it : livres) rows.add(ReservationGroupedAdapter.Row.item(it));
+        }
+        return rows;
     }
 
     private void updateEmpty(List<Item> list) {

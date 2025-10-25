@@ -21,7 +21,7 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
     public interface Listener {
         void onItemClick(Item item);
-        void onToggleAvailability(Item item); // si tu veux l’utiliser plus tard
+        void onToggleAvailability(Item item);
     }
 
     private final Listener listener;
@@ -51,6 +51,7 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
         h.title.setText(it.title);
 
+        // Statut
         if (it.available) {
             h.dot.setImageResource(R.drawable.dot_green);
             h.status.setText("DISPONIBLE");
@@ -61,8 +62,23 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
             h.status.setTextColor(Color.parseColor("#E53935"));
         }
 
+        // Couleur carte
         int color = Color.parseColor(pastel[pos % pastel.length]);
         ((CardView) h.itemView).setCardBackgroundColor(color);
+
+        // --- Image (depuis Item.imageResName) ---
+        int resId = 0;
+        if (it.imageResName != null && !it.imageResName.isEmpty()) {
+            resId = h.itemView.getContext().getResources()
+                    .getIdentifier(it.imageResName, "drawable",
+                            h.itemView.getContext().getPackageName());
+        }
+        if (resId != 0) {
+            h.cover.setImageResource(resId);
+        } else {
+            // fallback si nom introuvable ou non défini
+            h.cover.setImageResource(R.drawable.ic_launcher_foreground);
+        }
 
         // 👉 Toute la carte est cliquable (ripple via android:foreground dans le XML)
         h.itemView.setOnClickListener(v -> listener.onItemClick(it));
