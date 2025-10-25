@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.SearchView;
 
 import androidx.annotation.NonNull;
@@ -22,12 +23,14 @@ import com.example.myapplication.ui.ItemsViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class JeuxVideoFragment extends Fragment {
 
     private ItemsViewModel vm;
     private AssociationItemAdapter adapter;
     private final List<Item> cache = new ArrayList<>();
+    private String currentQuery = "";
 
     @Nullable
     @Override
@@ -44,13 +47,16 @@ public class JeuxVideoFragment extends Fragment {
         ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Jeux Vidéo");
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_jeux_video);
 
+        // Cache le bouton filtre pour Jeux Vidéo
+        ImageButton btnFilter = v.findViewById(R.id.btnFilter);
+        if (btnFilter != null) btnFilter.setVisibility(View.GONE);
+
         RecyclerView rv = v.findViewById(R.id.recyclerAssoc);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         adapter = new AssociationItemAdapter(new AssociationItemAdapter.Listener() {
             @Override
             public void onItemClick(Item item) {
-                // 👉 Navigation vers la page détail avec l'id de l'item
                 Bundle b = new Bundle();
                 b.putLong("itemId", item.id);
                 NavHostFragment.findNavController(JeuxVideoFragment.this)
@@ -68,22 +74,27 @@ public class JeuxVideoFragment extends Fragment {
         vm.itemsFor(AssociationType.JEUX_VIDEO).observe(getViewLifecycleOwner(), items -> {
             cache.clear();
             if (items != null) cache.addAll(items);
-            adapter.submitList(cache);
+            applySearch();
         });
 
         SearchView sv = v.findViewById(R.id.searchViewAssoc);
         sv.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override public boolean onQueryTextSubmit(String q) { filter(q); return true; }
-            @Override public boolean onQueryTextChange(String q) { filter(q); return true; }
-            void filter(String q) {
-                if (TextUtils.isEmpty(q)) { adapter.submitList(new ArrayList<>(cache)); return; }
-                String p = q.toLowerCase().trim();
-                List<Item> out = new ArrayList<>();
-                for (Item it : cache) {
-                    if (it.title != null && it.title.toLowerCase().contains(p)) out.add(it);
-                }
-                adapter.submitList(out);
-            }
+            @Override public boolean onQueryTextSubmit(String q) { currentQuery = q; applySearch(); return true; }
+            @Override public boolean onQueryTextChange(String q) { currentQuery = q; applySearch(); return true; }
         });
+    }
+
+    private void applySearch() {
+        String q = TextUtils.isEmpty(currentQuery) ? "" : currentQuery.toLowerCase(Locale.ROOT).trim();
+        if (q.isEmpty()) {
+            adapter.submitList(new ArrayList<>(cache));
+            return;
+        }
+        List<Item> out = new ArrayList<>();
+        for (Item it : cache) {
+            String t = it.title == null ? "" : it.title.toLowerCase(Locale.ROOT);
+            if (t.contains(q)) out.add(it);
+        }
+        adapter.submitList(out);
     }
 }

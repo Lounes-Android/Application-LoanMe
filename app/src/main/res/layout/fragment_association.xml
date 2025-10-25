@@ -12,11 +12,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Barre de recherche -->
-
-        <!-- Bandeau -->
-
-        <!-- Liste -->
+        <!-- Barre de recherche + bouton filtre -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -24,14 +20,37 @@
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp">
 
-            <SearchView
-                android:id="@+id/searchViewAssoc"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:iconifiedByDefault="false"
-                android:queryHint="Search" />
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:gravity="center_vertical">
+
+                <SearchView
+                    android:id="@+id/searchViewAssoc"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:queryHint="Search"
+                    android:iconifiedByDefault="false" />
+
+                <!-- Bouton filtre (visible seulement en Lecture) -->
+                <ImageButton
+                    android:id="@+id/btnFilter"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:padding="6dp"
+                    android:contentDescription="Filtrer par genre"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@android:drawable/ic_menu_sort_by_size" />
+            </LinearLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Bandeau -->
         <LinearLayout
             android:id="@+id/bandeauLayout"
             android:layout_width="match_parent"
@@ -39,27 +58,28 @@
             android:background="#A9D9FF"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="12dp"
             android:paddingTop="6dp"
-            android:paddingBottom="6dp">
+            android:paddingBottom="6dp"
+            android:paddingHorizontal="12dp">
 
             <TextView
                 android:id="@+id/assocTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Jeux Vidéo"
-                android:textColor="@android:color/black"
+                android:textStyle="bold"
                 android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textColor="@android:color/black" />
 
             <ImageView
                 android:id="@+id/assocIcon"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:contentDescription="icon"
-                android:src="@drawable/ic_jeux_video" />
+                android:src="@drawable/ic_jeux_video"
+                android:contentDescription="icon" />
         </LinearLayout>
 
+        <!-- Liste -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerAssoc"
             android:layout_width="match_parent"
@@ -67,6 +87,6 @@
             android:layout_margin="16dp"
             android:layout_weight="1"
             android:clipToPadding="false"
-            android:paddingBottom="8dp" />
+            android:paddingBottom="8dp"/>
     </LinearLayout>
 </FrameLayout>

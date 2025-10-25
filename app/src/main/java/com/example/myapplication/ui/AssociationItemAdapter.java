@@ -26,7 +26,6 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
     private final Listener listener;
     private final List<Item> data = new ArrayList<>();
-    private final String[] pastel = new String[] { "#D8CCFF", "#F7DEB5", "#AEEFD1", "#FFD6E7", "#CDEBFF" };
 
     public AssociationItemAdapter(Listener listener) {
         this.listener = listener;
@@ -38,7 +37,8 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
         notifyDataSetChanged();
     }
 
-    @NonNull @Override
+    @NonNull
+    @Override
     public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.row_association_item, parent, false);
@@ -62,10 +62,6 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
             h.status.setTextColor(Color.parseColor("#E53935"));
         }
 
-        // Couleur carte
-        int color = Color.parseColor(pastel[pos % pastel.length]);
-        ((CardView) h.itemView).setCardBackgroundColor(color);
-
         // --- Image (depuis Item.imageResName) ---
         int resId = 0;
         if (it.imageResName != null && !it.imageResName.isEmpty()) {
@@ -76,16 +72,35 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
         if (resId != 0) {
             h.cover.setImageResource(resId);
         } else {
-            // fallback si nom introuvable ou non défini
             h.cover.setImageResource(R.drawable.ic_launcher_foreground);
         }
 
-        // 👉 Toute la carte est cliquable (ripple via android:foreground dans le XML)
+        // --- Couleur du fond selon le genre ---
+        int color = getColorForGenre(it.genre);
+        ((CardView) h.itemView).setCardBackgroundColor(color);
+
+        // Clique sur la carte
         h.itemView.setOnClickListener(v -> listener.onItemClick(it));
     }
 
     @Override
-    public int getItemCount() { return data.size(); }
+    public int getItemCount() {
+        return data.size();
+    }
+
+    private int getColorForGenre(String genre) {
+        if (genre == null) return Color.parseColor("#FFFFFF");
+        switch (genre.toLowerCase()) {
+            case "policier": return Color.parseColor("#FFE0B2");
+            case "théâtre": return Color.parseColor("#E1BEE7");
+            case "philosophie": return Color.parseColor("#B2DFDB");
+            case "jeunesse": return Color.parseColor("#FFF9C4");
+            case "science-fiction": return Color.parseColor("#BBDEFB");
+            case "romance": return Color.parseColor("#F8BBD0");
+            case "fantasy": return Color.parseColor("#D1C4E9");
+            default: return Color.parseColor("#F5F5F5");
+        }
+    }
 
     static class VH extends RecyclerView.ViewHolder {
         ImageView cover, dot;
@@ -93,10 +108,10 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
 
         VH(@NonNull View itemView) {
             super(itemView);
-            cover  = itemView.findViewById(R.id.imgCover);
-            title  = itemView.findViewById(R.id.txtTitle);
+            cover = itemView.findViewById(R.id.imgCover);
+            title = itemView.findViewById(R.id.txtTitle);
             status = itemView.findViewById(R.id.txtStatus);
-            dot    = itemView.findViewById(R.id.dotStatus);
+            dot = itemView.findViewById(R.id.dotStatus);
         }
     }
 }

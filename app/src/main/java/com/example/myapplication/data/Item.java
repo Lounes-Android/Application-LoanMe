@@ -13,13 +13,22 @@ public class Item {
     public long dateAddedEpochMs;
     public AssociationType association;
 
-    // ✅ Nouveaux champs
-    public String imageResName;     // ex: "cover_gta_v" (nom d’un drawable) — peut être null
-    public String info;             // "PS5" (plateforme) OU "Pocket" (éditeur)
-    public String description;      // texte long
+    // Image et infos
+    public String imageResName;
+    public String info;
+    public String description;
 
-    public Item(String title, boolean available, long dateAddedEpochMs, AssociationType association,
-                String imageResName, String info, String description) {
+    // 🔹 Nouveau champ : genre (utile pour les livres)
+    public String genre;
+
+    public Item(String title,
+                boolean available,
+                long dateAddedEpochMs,
+                AssociationType association,
+                String imageResName,
+                String info,
+                String description,
+                String genre) {
         this.title = title;
         this.available = available;
         this.dateAddedEpochMs = dateAddedEpochMs;
@@ -27,5 +36,6 @@ public class Item {
         this.imageResName = imageResName;
         this.info = info;
         this.description = description;
+        this.genre = genre;
     }
 }
