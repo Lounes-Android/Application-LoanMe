@@ -18,8 +18,12 @@ public interface ItemDao {
     @Query("SELECT * FROM items WHERE id = :id LIMIT 1")
     LiveData<Item> getById(long id);
 
+    // 👇 Tous les items réservés (available = 0)
+    @Query("SELECT * FROM items WHERE available = 0 ORDER BY dateAddedEpochMs DESC")
+    LiveData<List<Item>> getReservedItems();
+
     @Query("SELECT COUNT(*) FROM items")
-    int count();  // 👈 nouveau
+    int count();
 
     @Insert
     long insert(Item item);

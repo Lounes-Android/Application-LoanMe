@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.concurrent.Executors;
 
 public class ItemRepository {
+
     private final ItemDao dao;
 
     public ItemRepository(Context context) {
@@ -20,6 +21,10 @@ public class ItemRepository {
 
     public LiveData<Item> itemById(long id) {
         return dao.getById(id);
+    }
+
+    public LiveData<List<Item>> reservedItems() {
+        return dao.getReservedItems();
     }
 
     public void add(String title, boolean available, long nowMs, AssociationType type) {
