@@ -15,6 +15,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // ✅ Ajoute cette ligne ici — avant tout :
+        com.example.myapplication.util.LocaleHelper.applySavedLocale(this);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 

@@ -10,4 +10,4 @@
     android:text="Section"
     android:textStyle="bold"
     android:textSize="14sp"
-    android:textColor="@android:color/black"/>
+    android:textColor="?attr/colorOnSurface"/>

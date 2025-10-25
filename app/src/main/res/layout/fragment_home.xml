@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="?attr/colorSurface"
     android:orientation="vertical"
     tools:context=".HomeFragment">
 
@@ -75,10 +75,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@android:color/white"
+                            android:background="?attr/colorSurface"
                             android:text="Jeux Vidéo"
                             android:textAlignment="center"
-                            android:textColor="@android:color/black"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="34sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -114,10 +114,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:background="@android:color/white"
+                            android:background="?attr/colorSurface"
                             android:text="Lecture"
                             android:textAlignment="center"
-                            android:textColor="@android:color/black"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="34sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -133,6 +133,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="Aucun résultat trouvé"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="18sp"
             android:visibility="gone"
             tools:visibility="visible" />

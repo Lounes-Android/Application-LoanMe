@@ -54,17 +54,17 @@ public abstract class AppDatabase extends RoomDatabase {
                                     // =========================
                                     // 🎮 JEUX VIDÉO
                                     // =========================
-                                    dao.insert(new Item("ELDEN RING PS5", true, now,
+                                    dao.insert(new Item("ELDEN RING", true, now,
                                             AssociationType.JEUX_VIDEO,
                                             "cover_elden_ring", "PS5",
                                             "Action-RPG épique dans l’univers de FromSoftware.",
                                             "Solo"));
-                                    dao.insert(new Item("GTA V PS5", true, now,
+                                    dao.insert(new Item("GTA V", true, now,
                                             AssociationType.JEUX_VIDEO,
                                             "cover_gta_v", "PS5",
                                             "Jeu d’action en monde ouvert développé par Rockstar Games.",
                                             "Solo / Multi"));
-                                    dao.insert(new Item("FF VII PS1", false, now,
+                                    dao.insert(new Item("FF VII", false, now,
                                             AssociationType.JEUX_VIDEO,
                                             "cover_ff7", "PS1",
                                             "JRPG culte de Square (1997).",

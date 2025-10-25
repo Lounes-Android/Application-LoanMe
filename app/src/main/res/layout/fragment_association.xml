@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="?attr/colorSurface"
     tools:context=".JeuxVideoFragment">
 
     <LinearLayout
@@ -68,7 +68,7 @@
             android:id="@+id/bandeauLayout"
             android:layout_width="match_parent"
             android:layout_height="96dp"
-            android:background="#A9D9FF"
+            android:background="?attr/colorPrimaryContainer"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingTop="6dp"

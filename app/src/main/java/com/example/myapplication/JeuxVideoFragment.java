@@ -1,11 +1,13 @@
 package com.example.myapplication;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.SearchView;
 
 import androidx.annotation.NonNull;
@@ -54,6 +56,10 @@ public class JeuxVideoFragment extends Fragment {
         super.onViewCreated(v, s);
 
         vm = new ViewModelProvider(requireActivity()).get(ItemsViewModel.class);
+
+        // --- Personnalisation du bandeau ---
+        LinearLayout bandeau = v.findViewById(R.id.bandeauLayout);
+        bandeau.setBackgroundColor(Color.parseColor("#A9D9FF"));
 
         ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Jeux Vidéo");
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_jeux_video);
