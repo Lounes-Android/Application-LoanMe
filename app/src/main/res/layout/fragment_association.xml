@@ -38,17 +38,30 @@
                     android:queryHint="Search"
                     android:iconifiedByDefault="false" />
 
-                <!-- Bouton filtre (visible seulement en Lecture) -->
                 <ImageButton
                     android:id="@+id/btnFilter"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
                     android:padding="6dp"
-                    android:contentDescription="Filtrer par genre"
+                    android:contentDescription="Filtrer"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:src="@android:drawable/ic_menu_sort_by_size" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
+
+        <!-- Chips des filtres actifs (affichés seulement s'il y a des filtres) -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/filterChips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"
+            app:singleLine="true"
+            app:singleSelection="false"
+            app:chipSpacingHorizontal="8dp"
+            app:chipSpacingVertical="8dp" />
 
         <!-- Bandeau -->
         <LinearLayout
@@ -66,7 +79,7 @@
                 android:id="@+id/assocTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Jeux Vidéo"
+                android:text="Association"
                 android:textStyle="bold"
                 android:textSize="22sp"
                 android:textColor="@android:color/black" />

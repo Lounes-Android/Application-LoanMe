@@ -20,6 +20,8 @@ import com.example.myapplication.data.AssociationType;
 import com.example.myapplication.data.Item;
 import com.example.myapplication.ui.AssociationItemAdapter;
 import com.example.myapplication.ui.ItemsViewModel;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
@@ -33,9 +35,12 @@ public class LectureFragment extends Fragment {
     private AssociationItemAdapter adapter;
     private final List<Item> cache = new ArrayList<>();
 
-    // État du filtre
-    private String selectedGenre = null; // null = Tous
+    // État recherche + filtre
     private String currentQuery = "";
+    private String selectedGenre = null; // null = tous
+
+    // UI
+    private ChipGroup chipGroup;
 
     @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -52,6 +57,13 @@ public class LectureFragment extends Fragment {
 
         // Couleur du bandeau Lecture
         v.findViewById(R.id.bandeauLayout).setBackgroundColor(android.graphics.Color.parseColor("#F4D9A1"));
+
+        chipGroup = v.findViewById(R.id.filterChips);
+
+        // Bouton Filtre (visibile en Lecture)
+        ImageButton btnFilter = v.findViewById(R.id.btnFilter);
+        btnFilter.setVisibility(View.VISIBLE);
+        btnFilter.setOnClickListener(view -> showGenrePicker());
 
         // Recycler
         RecyclerView rv = v.findViewById(R.id.recyclerAssoc);
@@ -75,7 +87,7 @@ public class LectureFragment extends Fragment {
         vm.itemsFor(AssociationType.LECTURE).observe(getViewLifecycleOwner(), items -> {
             cache.clear();
             if (items != null) cache.addAll(items);
-            applyFilters(); // applique filtre genre + recherche
+            applyFilters(); // applique recherche + genre
         });
 
         // Recherche
@@ -84,45 +96,34 @@ public class LectureFragment extends Fragment {
             @Override public boolean onQueryTextSubmit(String q) { currentQuery = q; applyFilters(); return true; }
             @Override public boolean onQueryTextChange(String q) { currentQuery = q; applyFilters(); return true; }
         });
-
-        // Bouton Filtre
-        ImageButton btnFilter = v.findViewById(R.id.btnFilter);
-        btnFilter.setVisibility(View.VISIBLE);
-        btnFilter.setOnClickListener(view -> showGenrePicker());
     }
 
+    // ----- Filtre par genre -----
+
     private void showGenrePicker() {
-        // Récupère la liste des genres disponibles (distincts, non vides), triés par insertion
+        // Genres distincts disponibles (dans l'ordre d'apparition)
         LinkedHashSet<String> set = new LinkedHashSet<>();
-        for (Item it : cache) {
-            if (!TextUtils.isEmpty(it.genre)) set.add(it.genre);
-        }
+        for (Item it : cache) if (!TextUtils.isEmpty(it.genre)) set.add(it.genre);
         List<String> genres = new ArrayList<>(set);
 
-        // Construit la liste pour le dialog : "Tous les genres" + genres
+        // Options du dialogue
         List<String> options = new ArrayList<>();
         options.add("Tous les genres");
         options.addAll(genres);
 
-        // Index sélectionné actuel
-        int checked = 0; // Tous
+        // Index coché
+        int checked = 0; // "Tous"
         if (selectedGenre != null) {
             for (int i = 0; i < genres.size(); i++) {
-                if (genres.get(i).equalsIgnoreCase(selectedGenre)) {
-                    checked = i + 1; // +1 à cause de "Tous les genres"
-                    break;
-                }
+                if (genres.get(i).equalsIgnoreCase(selectedGenre)) { checked = i + 1; break; }
             }
         }
 
         new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Filtrer par genre")
                 .setSingleChoiceItems(options.toArray(new String[0]), checked, (dialog, which) -> {
-                    if (which == 0) {
-                        selectedGenre = null; // Tous
-                    } else {
-                        selectedGenre = genres.get(which - 1);
-                    }
+                    if (which == 0) selectedGenre = null;
+                    else selectedGenre = genres.get(which - 1);
                     dialog.dismiss();
                     applyFilters();
                 })
@@ -136,24 +137,61 @@ public class LectureFragment extends Fragment {
 
         List<Item> out = new ArrayList<>();
         for (Item it : cache) {
-            // filtre genre
+            // Filtre genre
             boolean okGenre = (g == null);
             if (!okGenre) {
                 String itemGenre = it.genre == null ? "" : it.genre.toLowerCase(Locale.ROOT).trim();
                 okGenre = itemGenre.equals(g);
             }
-
             if (!okGenre) continue;
 
-            // filtre recherche (sur le titre)
+            // Filtre recherche (titre)
             boolean okQuery = q.isEmpty();
             if (!okQuery) {
                 String title = it.title == null ? "" : it.title.toLowerCase(Locale.ROOT);
                 okQuery = title.contains(q);
             }
-
             if (okQuery) out.add(it);
         }
+
         adapter.submitList(out);
+        updateFilterChips();
+    }
+
+    // ----- Chips (résumé des filtres) -----
+
+    private void updateFilterChips() {
+        chipGroup.removeAllViews();
+
+        List<String> chips = new ArrayList<>();
+        if (!TextUtils.isEmpty(selectedGenre)) chips.add(selectedGenre);
+
+        if (chips.isEmpty()) {
+            chipGroup.setVisibility(View.GONE);
+            return;
+        }
+        chipGroup.setVisibility(View.VISIBLE);
+
+        for (String label : chips) {
+            Chip chip = new Chip(requireContext(), null, com.google.android.material.R.style.Widget_Material3_Chip_Assist_Elevated);
+            chip.setText(label);
+            chip.setCloseIconVisible(true);
+            chip.setOnCloseIconClickListener(v -> {
+                selectedGenre = null;
+                applyFilters();
+            });
+            chipGroup.addView(chip);
+        }
+
+        // Chip "Tout effacer"
+        Chip clear = new Chip(requireContext(), null, com.google.android.material.R.style.Widget_Material3_Chip_Assist_Elevated);
+        clear.setText("Tout effacer");
+        clear.setCloseIconVisible(false);
+        clear.setOnClickListener(v -> {
+            selectedGenre = null;
+            currentQuery = "";
+            applyFilters();
+        });
+        chipGroup.addView(clear);
     }
 }
