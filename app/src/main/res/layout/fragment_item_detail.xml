@@ -124,7 +124,7 @@
                 android:layout_height="wrap_content"
                 android:padding="12dp"
                 android:textColor="?attr/colorOnSurface"
-                android:text="Texte de description..." />
+                android:text="Texte de description..."/>
         </androidx.cardview.widget.CardView>
 
     </LinearLayout>
