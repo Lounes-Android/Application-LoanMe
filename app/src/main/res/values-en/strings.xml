@@ -1,0 +1,87 @@
+<resources>
+    <!-- - General elements - -->
+    <string name="app_name">MyApplication</string>
+
+    <!-- - Bottom navigation - -->
+    <string name="nav_home">Home</string>
+    <string name="nav_reservation">Reservations</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- - Associations Home - -->
+    <string name="search_hint">Search</string>
+    <string name="home_search_association_hint">Search for an association</string>
+    <string name="assoc_jeux_video">Video Games</string>
+    <string name="assoc_lecture">Books</string>
+    <string name="home_no_results">No results found</string>
+
+    <!-- - Page Association - -->
+    <string name="action_filter">Filter</string>
+    <string name="association_title_placeholder">Association</string>
+    <string name="association_icon_description">Association icon</string>
+
+    <!-- - Item Detail page - -->
+    <string name="item_detail_title">Detail</string>
+    <string name="item_available">Available</string>
+    <string name="item_reserved">Reserved</string>
+    <string name="item_reserve_button">Reserve / Release</string>
+    <string name="item_reservation_button">Reservation</string>
+    <string name="item_platform">Platform:</string>
+    <string name="item_editor">Publisher:</string>
+    <string name="item_description">Description:</string>
+    <string name="item_now_reserved">Switched to RESERVED</string>
+    <string name="item_now_available">Switched to AVAILABLE</string>
+
+    <!-- - Item Descriptions - -->
+    <string name="item_desc_elden_ring">Open-world Action-RPG by FromSoftware: free exploration, sprawling dungeons, and challenging combat against memorable bosses. A dark and captivating art direction, supported by fragmented storytelling. Ideal for those who love to get lost, progress, and experiment with builds.</string>
+    <string name="item_desc_gta_v">A gigantic open world in Los Santos with three protagonists whose destinies are intertwined. Spectacular heists, varied activities, and an astonishing level of detail. The online mode extends the experience with updates and team play.</string>
+    <string name="item_desc_ff_vii">A cult JRPG: follow Cloud and his companions from Midgar to the ends of the world in an adventure with a rich materia system. An unforgettable soundtrack and memorable staging for a timeless classic. A pillar of the genre to (re)discover.</string>
+    <string name="item_desc_xbox_series_x">A high-end console designed for performance: smooth 4K, an ultra-fast SSD, and ray tracing. Instant startups, Quick Resume, and the Game Pass ecosystem for a large catalog. Perfect for comfortable and long gaming sessions.</string>
+    <string name="item_desc_ps5">The PS5 relies on a blazing-fast SSD and the DualSense controller with precise haptic feedback. Polished exclusives, ray tracing, and 4K for an immersive experience. A clear interface and integrated social features.</string>
+    <string name="item_desc_halo_infinite">The Master Chief returns in a semi-open campaign that emphasizes mobility with the grappling hook. Precise gunplay, an iconic feel, and a heroic sci-fi universe. A fast-paced and accessible multiplayer, ideal for playing with friends.</string>
+    <string name="item_desc_cod_bo7">A fast-paced FPS blending a scripted campaign with quick competitive modes. Sharp shooting sensations, arsenal progression, and effectively designed maps. An action sandbox calibrated for online play.</string>
+    <string name="item_desc_bf6">Large-scale battles where vehicles, destruction, and cooperation dictate the pace. Emergent chaos creates epic and unforeseen moments. An experience designed for squads and objective-based play.</string>
+    <string name="item_desc_zelda_totk">An open-world adventure where creativity and physics make the difference: assemble, fuse, and invent your own solutions. Vertical exploration from the sky to the depths, elegant puzzles, and a contemplative atmosphere. Total freedom for constant discoveries.</string>
+    <string name="item_desc_mario_kart_8">An accessible and ultra-fun racing game: inventive circuits, wild items, and mastery of drifting. Ideal for both local and online play for quick and competitive matches. A friendly classic that never gets old.</string>
+    <string name="item_desc_smash_bros">A monumental combat crossover bringing together dozens of franchises. Easy-to-learn but deep gameplay, varied modes, and titanic content. Perfect for parties as well as for competition.</string>
+    <string name="item_desc_animal_crossing">A zen life simulation on an island that you shape at your own pace. Decoration, collection, crafting, and bonding with endearing villagers. Real-time seasons for a gentle and relaxing experience.</string>
+    <string name="item_desc_lotr_two_towers">The second volume where the fellowship disperses and continues its quest through intertwined destinies. The Battle of Helm\'s Deep, the magic of Fangorn, and the rising threat. An epic fresco about friendship and courage.</string>
+    <string name="item_desc_1984">A chilling dystopia where Big Brother watches and rewrites the truth. Truncated language, controlled thought, and fragile resistance make up a warning that is still relevant today. A major novel about freedom and manipulation.</string>
+    <string name="item_desc_letranger">A stripped-down narrative following Meursault as he confronts the absurd and the indifference of the world. Clear writing, restrained emotions, and a timeless moral questioning. A classic that questions meaning and social norms.</string>
+    <string name="item_desc_orient_express">A closed-door investigation aboard a mythical train stuck in the snow. Poirot unravels a puzzle of alibis and secrets in a hushed atmosphere. A model of mystery with an implacable mechanic.</string>
+    <string name="item_desc_cyrano">A flamboyant play blending panache, honor, and impossible love. Famous tirades, brilliant repartees, and sincere emotion around Cyrano, Roxane, and Christian. A vibrant and popular classic of French theater.</string>
+    <string name="item_desc_zarathoustra">A poetic philosophical text where Nietzsche expounds on self-overcoming and the re-creation of values. Figures, metaphors, and aphorisms invite an active reading. A dense work that leaves a lasting mark on thought.</string>
+    <string name="item_desc_hp1">The discovery of a teeming magical world: Hogwarts, classes, friendships, and first mysteries. A warm initiation to courage and loyalty. An irresistible start to an adventure for the young and the not-so-young.</string>
+    <string name="item_desc_dune1">A sci-fi epic on Arrakis, the planet of the precious spice where politics, ecology, and destiny intertwine. Paul Atreides confronts intrigues and prophecies in a hostile desert. A rich and visionary universe of a rare scale.</string>
+    <string name="item_desc_pride_prejudice">A brilliant comedy of manners where Elizabeth Bennet and Mr. Darcy learn to know each other beyond appearances. Lively dialogues, subtle irony, and fine social criticism. A timeless and witty romantic novel.</string>
+
+    <!-- - Reservations page - -->
+    <string name="reservations_title">My Reservations</string>
+    <string name="reservations_empty">No reservations yet.</string>
+    <string name="cancel_reservation">Cancel Reservation</string>
+    <string name="reservation_cancelled">Reservation cancelled</string>
+
+    <!-- - Settings page - -->
+    <string name="settings_title">Settings</string>
+    <string name="theme_dark_mode">Dark mode</string>
+    <string name="language_label">Language (FR / EN)</string>
+    <string name="support_title">Support</string>
+    <string name="support_button">Contact Support</string>
+    <string name="support_message">Please contact kenan.kaplan@edu.esiee.fr</string>
+
+    <!-- - Filters / Chips - -->
+    <string name="filters_title">Filters</string>
+    <string name="filter_reset">Clear all</string>
+    <string name="filter_reset_filters">Reset filters</string>
+    <string name="filter_console">Filter by console</string>
+    <string name="filter_mode">Filter by mode</string>
+    <string name="filter_genre">Filter by genre</string>
+    <string name="filter_all_consoles">All consoles</string>
+    <string name="filter_all_modes">All modes</string>
+    <string name="filter_all_genres">All genres</string>
+    <string name="console_title">Console</string>
+    <string name="game_mode_title">Game mode</string>
+
+    <!-- - Misc - -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+</resources>

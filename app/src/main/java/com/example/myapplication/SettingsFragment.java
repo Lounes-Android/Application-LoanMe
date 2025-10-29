@@ -10,9 +10,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 
-import com.example.myapplication.util.LocaleHelper;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.switchmaterial.SwitchMaterial;
@@ -55,15 +55,16 @@ public class SettingsFragment extends Fragment {
 
         // ===== Langue (switch FR/EN) =====
         String lang = sp.getString(KEY_LANG, "fr");
-        // checked = EN, unchecked = FR
         switchLang.setChecked("en".equalsIgnoreCase(lang));
 
         switchLang.setOnCheckedChangeListener((buttonView, checked) -> {
             String newLang = checked ? "en" : "fr";
             if (!newLang.equalsIgnoreCase(sp.getString(KEY_LANG, "fr"))) {
                 sp.edit().putString(KEY_LANG, newLang).apply();
-                LocaleHelper.applyLocale(requireActivity(), newLang);
-                requireActivity().recreate();
+
+                // Méthode moderne pour changer la langue
+                LocaleListCompat appLocale = LocaleListCompat.forLanguageTags(newLang);
+                AppCompatDelegate.setApplicationLocales(appLocale);
             }
         });
 

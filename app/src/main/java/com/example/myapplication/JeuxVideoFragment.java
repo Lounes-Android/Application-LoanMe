@@ -61,7 +61,7 @@ public class JeuxVideoFragment extends Fragment {
         LinearLayout bandeau = v.findViewById(R.id.bandeauLayout);
         bandeau.setBackgroundColor(Color.parseColor("#A9D9FF"));
 
-        ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Jeux Vidéo");
+        ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText(R.string.assoc_jeux_video);
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_jeux_video);
 
         chipGroup = v.findViewById(R.id.filterChips);
@@ -112,9 +112,9 @@ public class JeuxVideoFragment extends Fragment {
     // ---- Filtres ----
 
     private void showFilterMenu() {
-        String[] menu = new String[] { "Filtrer par console", "Filtrer par mode", "Réinitialiser filtres" };
+        String[] menu = new String[] { getString(R.string.filter_console), getString(R.string.filter_mode), getString(R.string.filter_reset_filters) };
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Filtres")
+                .setTitle(R.string.filters_title)
                 .setItems(menu, (d, which) -> {
                     if (which == 0)      showPlatformPicker();
                     else if (which == 1) showModePicker();
@@ -133,7 +133,7 @@ public class JeuxVideoFragment extends Fragment {
         List<String> platforms = new ArrayList<>(set);
 
         List<String> options = new ArrayList<>();
-        options.add("Toutes les consoles");
+        options.add(getString(R.string.filter_all_consoles));
         options.addAll(platforms);
 
         int checked = 0; // "Toutes"
@@ -144,14 +144,14 @@ public class JeuxVideoFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Console")
+                .setTitle(R.string.console_title)
                 .setSingleChoiceItems(options.toArray(new String[0]), checked, (dialog, which) -> {
                     if (which == 0) selectedPlatform = null;
                     else selectedPlatform = platforms.get(which - 1);
                     dialog.dismiss();
                     applyFilters();
                 })
-                .setNegativeButton("Annuler", (dd, w) -> dd.dismiss())
+                .setNegativeButton(R.string.cancel, (dd, w) -> dd.dismiss())
                 .show();
     }
 
@@ -161,7 +161,7 @@ public class JeuxVideoFragment extends Fragment {
         List<String> modes = new ArrayList<>(set);
 
         List<String> options = new ArrayList<>();
-        options.add("Tous les modes");
+        options.add(getString(R.string.filter_all_modes));
         options.addAll(modes);
 
         int checked = 0; // "Tous"
@@ -172,14 +172,14 @@ public class JeuxVideoFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Mode de jeu")
+                .setTitle(R.string.game_mode_title)
                 .setSingleChoiceItems(options.toArray(new String[0]), checked, (dialog, which) -> {
                     if (which == 0) selectedMode = null;
                     else selectedMode = modes.get(which - 1);
                     dialog.dismiss();
                     applyFilters();
                 })
-                .setNegativeButton("Annuler", (dd, w) -> dd.dismiss())
+                .setNegativeButton(R.string.cancel, (dd, w) -> dd.dismiss())
                 .show();
     }
 
@@ -249,7 +249,7 @@ public class JeuxVideoFragment extends Fragment {
 
         // Chip "Tout effacer"
         Chip clear = new Chip(requireContext(), null, com.google.android.material.R.style.Widget_Material3_Chip_Assist_Elevated);
-        clear.setText("Tout effacer");
+        clear.setText(R.string.filter_reset);
         clear.setCloseIconVisible(false);
         clear.setOnClickListener(v -> {
             selectedPlatform = null;

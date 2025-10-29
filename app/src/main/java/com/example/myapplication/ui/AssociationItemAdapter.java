@@ -1,5 +1,6 @@
 package com.example.myapplication.ui;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,17 +49,18 @@ public class AssociationItemAdapter extends RecyclerView.Adapter<AssociationItem
     @Override
     public void onBindViewHolder(@NonNull VH h, int pos) {
         Item it = data.get(pos);
+        Context context = h.itemView.getContext();
 
         h.title.setText(it.title);
 
         // Statut
         if (it.available) {
             h.dot.setImageResource(R.drawable.dot_green);
-            h.status.setText("DISPONIBLE");
+            h.status.setText(context.getString(R.string.item_available).toUpperCase());
             h.status.setTextColor(Color.parseColor("#1DBA5B"));
         } else {
             h.dot.setImageResource(R.drawable.dot_red);
-            h.status.setText("RÉSERVER");
+            h.status.setText(context.getString(R.string.item_reserved).toUpperCase());
             h.status.setTextColor(Color.parseColor("#E53935"));
         }
 

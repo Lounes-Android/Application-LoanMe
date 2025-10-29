@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.myapplication.HomeFragment"
-        android:label="Accueil"
+        android:label="@string/nav_home"
         tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_jeuxVideoFragment"
@@ -21,32 +21,32 @@
     <fragment
         android:id="@+id/jeuxVideoFragment"
         android:name="com.example.myapplication.JeuxVideoFragment"
-        android:label="Jeux Vidéo"
+        android:label="@string/assoc_jeux_video"
         tools:layout="@layout/fragment_association" />
 
     <fragment
         android:id="@+id/lectureFragment"
         android:name="com.example.myapplication.LectureFragment"
-        android:label="Lecture"
+        android:label="@string/assoc_lecture"
         tools:layout="@layout/fragment_association" />
 
     <fragment
         android:id="@+id/reservationFragment"
         android:name="com.example.myapplication.ReservationFragment"
-        android:label="Réservation"
+        android:label="@string/nav_reservation"
         tools:layout="@layout/fragment_reservation" />
 
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.example.myapplication.SettingsFragment"
-        android:label="Paramètres"
+        android:label="@string/nav_settings"
         tools:layout="@layout/fragment_settings" />
 
     <!-- Détail d’un item -->
     <fragment
         android:id="@+id/itemDetailFragment"
         android:name="com.example.myapplication.ItemDetailFragment"
-        android:label="Détail"
+        android:label="@string/item_detail_title"
         tools:layout="@layout/fragment_item_detail">
         <argument
             android:name="itemId"

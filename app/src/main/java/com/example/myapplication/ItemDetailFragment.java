@@ -61,7 +61,7 @@ public class ItemDetailFragment extends Fragment {
                 vm.toggleReservation(item);
                 // Petit retour visuel
                 Snackbar.make(b,
-                        wasAvailable ? "Passé en RÉSERVER" : "Passé en DISPONIBLE",
+                        wasAvailable ? getString(R.string.item_now_reserved) : getString(R.string.item_now_available),
                         Snackbar.LENGTH_SHORT).show();
             });
         });
@@ -73,11 +73,11 @@ public class ItemDetailFragment extends Fragment {
         // Statut (texte + pastille + couleur du texte)
         if (it.available) {
             dotStatus.setImageResource(R.drawable.dot_green);
-            txtStatus.setText("DISPONIBLE");
+            txtStatus.setText(R.string.item_available);
             txtStatus.setTextColor(0xFF1DBA5B); // vert
         } else {
             dotStatus.setImageResource(R.drawable.dot_red);
-            txtStatus.setText("RÉSERVER");
+            txtStatus.setText(R.string.item_reserved);
             txtStatus.setTextColor(0xFFE53935); // rouge
         }
 
@@ -95,13 +95,22 @@ public class ItemDetailFragment extends Fragment {
 
         // Label dynamique: plateforme (jeux) ou éditeur (livres)
         if (it.association == AssociationType.JEUX_VIDEO) {
-            txtInfoLabel.setText("Plateforme:");
+            txtInfoLabel.setText(R.string.item_platform);
         } else {
-            txtInfoLabel.setText("Éditeur:");
+            txtInfoLabel.setText(R.string.item_editor);
         }
         txtInfo.setText(TextUtils.isEmpty(it.info) ? "-" : it.info);
 
         // Description
-        txtDescription.setText(TextUtils.isEmpty(it.description) ? "—" : it.description);
+        if (!TextUtils.isEmpty(it.descriptionResName)) {
+            int resId = ctx.getResources().getIdentifier(it.descriptionResName, "string", ctx.getPackageName());
+            if (resId != 0) {
+                txtDescription.setText(resId);
+            } else {
+                txtDescription.setText("—");
+            }
+        } else {
+            txtDescription.setText("—");
+        }
     }
 }

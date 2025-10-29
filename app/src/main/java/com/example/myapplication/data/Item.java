@@ -16,7 +16,7 @@ public class Item {
     // Image et infos
     public String imageResName;
     public String info;
-    public String description;
+    public String descriptionResName;
 
     // 🔹 Nouveau champ : genre (utile pour les livres)
     public String genre;
@@ -27,7 +27,7 @@ public class Item {
                 AssociationType association,
                 String imageResName,
                 String info,
-                String description,
+                String descriptionResName,
                 String genre) {
         this.title = title;
         this.available = available;
@@ -35,7 +35,7 @@ public class Item {
         this.association = association;
         this.imageResName = imageResName;
         this.info = info;
-        this.description = description;
+        this.descriptionResName = descriptionResName;
         this.genre = genre;
     }
 }

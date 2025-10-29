@@ -52,7 +52,7 @@ public class LectureFragment extends Fragment {
 
         vm = new ViewModelProvider(requireActivity()).get(ItemsViewModel.class);
 
-        ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText("Lecture");
+        ((android.widget.TextView) v.findViewById(R.id.assocTitle)).setText(R.string.assoc_lecture);
         ((android.widget.ImageView) v.findViewById(R.id.assocIcon)).setImageResource(R.drawable.ic_lecture);
 
         // Couleur du bandeau Lecture
@@ -108,7 +108,7 @@ public class LectureFragment extends Fragment {
 
         // Options du dialogue
         List<String> options = new ArrayList<>();
-        options.add("Tous les genres");
+        options.add(getString(R.string.filter_all_genres));
         options.addAll(genres);
 
         // Index coché
@@ -120,14 +120,14 @@ public class LectureFragment extends Fragment {
         }
 
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Filtrer par genre")
+                .setTitle(R.string.filter_genre)
                 .setSingleChoiceItems(options.toArray(new String[0]), checked, (dialog, which) -> {
                     if (which == 0) selectedGenre = null;
                     else selectedGenre = genres.get(which - 1);
                     dialog.dismiss();
                     applyFilters();
                 })
-                .setNegativeButton("Annuler", (d, w) -> d.dismiss())
+                .setNegativeButton(R.string.cancel, (d, w) -> d.dismiss())
                 .show();
     }
 
@@ -185,7 +185,7 @@ public class LectureFragment extends Fragment {
 
         // Chip "Tout effacer"
         Chip clear = new Chip(requireContext(), null, com.google.android.material.R.style.Widget_Material3_Chip_Assist_Elevated);
-        clear.setText("Tout effacer");
+        clear.setText(R.string.filter_reset);
         clear.setCloseIconVisible(false);
         clear.setOnClickListener(v -> {
             selectedGenre = null;

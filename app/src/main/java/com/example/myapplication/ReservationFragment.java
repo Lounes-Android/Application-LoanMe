@@ -52,7 +52,7 @@ public class ReservationFragment extends Fragment {
             }
             @Override public void onCancelReservation(Item item) {
                 vm.cancelReservation(item);
-                Snackbar.make(v, "Réservation annulée", Snackbar.LENGTH_SHORT).show();
+                Snackbar.make(v, getString(R.string.reservation_cancelled), Snackbar.LENGTH_SHORT).show();
             }
         });
         rv.setAdapter(adapter);
@@ -83,11 +83,11 @@ public class ReservationFragment extends Fragment {
 
         // Concaténer avec headers si non vides
         if (!jeux.isEmpty()) {
-            rows.add(ReservationGroupedAdapter.Row.header("Jeux Vidéo"));
+            rows.add(ReservationGroupedAdapter.Row.header(getString(R.string.assoc_jeux_video)));
             for (Item it : jeux) rows.add(ReservationGroupedAdapter.Row.item(it));
         }
         if (!livres.isEmpty()) {
-            rows.add(ReservationGroupedAdapter.Row.header("Lecture"));
+            rows.add(ReservationGroupedAdapter.Row.header(getString(R.string.assoc_lecture)));
             for (Item it : livres) rows.add(ReservationGroupedAdapter.Row.item(it));
         }
         return rows;

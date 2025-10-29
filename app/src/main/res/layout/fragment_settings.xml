@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:background="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,10 +31,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Mode sombre"
+                    android:text="@string/theme_dark_mode"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/black" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/switchTheme"
@@ -63,10 +63,10 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Langue (FR / EN)"
+                    android:text="@string/language_label"
                     android:textStyle="bold"
                     android:textSize="18sp"
-                    android:textColor="@android:color/black" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/switchLang"
@@ -94,16 +94,16 @@
                     android:id="@+id/labelSupport"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Support"
+                    android:text="@string/support_title"
                     android:textStyle="bold"
                     android:textSize="18sp"
-                    android:textColor="@android:color/black" />
+                    android:textColor="?attr/colorOnSurface" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSupport"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Contacter le support" />
+                    android:text="@string/support_button" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

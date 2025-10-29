@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:iconifiedByDefault="false"
-            android:queryHint="Rechercher une association" />
+            android:queryHint="@string/home_search_association_hint" />
     </androidx.cardview.widget.CardView>
 
     <!-- Conteneur pour le contenu et le message d'erreur -->
@@ -53,7 +53,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
-                    android:tag="Jeux Vidéo"
+                    android:tag="@string/assoc_jeux_video"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="6dp">
 
@@ -67,7 +67,7 @@
                         <ImageView
                             android:layout_width="400dp"
                             android:layout_height="150dp"
-                            android:contentDescription="Jeux Vidéo"
+                            android:contentDescription="@string/assoc_jeux_video"
                             android:src="@drawable/ic_jeux_video" />
 
                         <TextView
@@ -76,7 +76,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="?attr/colorSurface"
-                            android:text="Jeux Vidéo"
+                            android:text="@string/assoc_jeux_video"
                             android:textAlignment="center"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="34sp"
@@ -92,7 +92,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackground"
-                    android:tag="Lecture"
+                    android:tag="@string/assoc_lecture"
                     app:cardCornerRadius="16dp"
                     app:cardElevation="6dp">
 
@@ -106,7 +106,7 @@
                         <ImageView
                             android:layout_width="400dp"
                             android:layout_height="150dp"
-                            android:contentDescription="Lecture"
+                            android:contentDescription="@string/assoc_lecture"
                             android:src="@drawable/ic_lecture" />
 
                         <TextView
@@ -115,7 +115,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:background="?attr/colorSurface"
-                            android:text="Lecture"
+                            android:text="@string/assoc_lecture"
                             android:textAlignment="center"
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="34sp"
@@ -132,7 +132,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Aucun résultat trouvé"
+            android:text="@string/home_no_results"
             android:textColor="?attr/colorOnSurface"
             android:textSize="18sp"
             android:visibility="gone"

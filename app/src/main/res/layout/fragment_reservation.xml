@@ -14,7 +14,7 @@
             android:id="@+id/emptyView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Aucune réservation pour le moment."
+            android:text="@string/reservations_empty"
             android:gravity="center"
             android:padding="24dp"
             android:textSize="16sp"

@@ -1,5 +1,6 @@
 package com.example.myapplication.ui;
 
+import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -76,9 +77,10 @@ public class ReservationGroupedAdapter extends RecyclerView.Adapter<RecyclerView
         } else if (holder instanceof ItemVH) {
             ItemVH h = (ItemVH) holder;
             Item it = r.item;
+            Context context = h.itemView.getContext();
 
             h.title.setText(it.title);
-            h.status.setText("RÉSERVER");
+            h.status.setText(context.getString(R.string.item_reserved).toUpperCase());
             h.status.setTextColor(Color.parseColor("#E53935"));
             h.dot.setImageResource(R.drawable.dot_red);
 
