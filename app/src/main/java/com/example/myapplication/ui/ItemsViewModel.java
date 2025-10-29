@@ -41,6 +41,20 @@ public class ItemsViewModel extends AndroidViewModel {
         repo.update(item);
     }
 
+    public void reserve(Item item, long endDate) {
+        if (item == null) return;
+        item.available = false;
+        item.reservationEndDate = endDate;
+        repo.update(item);
+    }
+
+    public void release(Item item) {
+        if (item == null) return;
+        item.available = true;
+        item.reservationEndDate = null;
+        repo.update(item);
+    }
+
     public void toggleReservation(Item item) {
         if (item == null) return;
         item.available = !item.available;

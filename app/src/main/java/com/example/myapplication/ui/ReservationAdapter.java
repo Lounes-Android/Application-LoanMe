@@ -15,7 +15,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.data.Item;
 
+import java.text.DateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.VH> {
@@ -55,6 +57,14 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
         h.status.setTextColor(Color.parseColor("#E53935"));
         h.dot.setImageResource(R.drawable.dot_red);
 
+        if (it.reservationEndDate != null) {
+            Date date = new Date(it.reservationEndDate);
+            h.reservationDate.setText(DateFormat.getDateInstance().format(date));
+            h.reservationDate.setVisibility(View.VISIBLE);
+        } else {
+            h.reservationDate.setVisibility(View.GONE);
+        }
+
         h.itemView.setOnClickListener(v -> listener.onItemClick(it));
         h.cancel.setOnClickListener(v -> listener.onCancelReservation(it));
     }
@@ -64,7 +74,7 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
 
     static class VH extends RecyclerView.ViewHolder {
         ImageView cover, dot;
-        TextView title, status;
+        TextView title, status, reservationDate;
         ImageButton cancel;
 
         VH(@NonNull View itemView) {
@@ -73,6 +83,7 @@ public class ReservationAdapter extends RecyclerView.Adapter<ReservationAdapter.
             dot    = itemView.findViewById(R.id.dotStatus);
             title  = itemView.findViewById(R.id.txtTitle);
             status = itemView.findViewById(R.id.txtStatus);
+            reservationDate = itemView.findViewById(R.id.txtReservationDate);
             cancel = itemView.findViewById(R.id.btnCancel);
         }
     }

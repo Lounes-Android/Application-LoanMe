@@ -29,7 +29,7 @@ public class ItemRepository {
 
     public void add(String title, boolean available, long nowMs, AssociationType type) {
         Executors.newSingleThreadExecutor().execute(() ->
-                dao.insert(new Item(title, available, nowMs, type, null, null, null,null)));
+                dao.insert(new Item(title, available, nowMs, type, null, null, null, null, null)));
     }
 
     public void update(Item item) {

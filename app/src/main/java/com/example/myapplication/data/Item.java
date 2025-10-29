@@ -18,8 +18,11 @@ public class Item {
     public String info;
     public String descriptionResName;
 
-    // 🔹 Nouveau champ : genre (utile pour les livres)
+    // Genre (utile pour les livres)
     public String genre;
+
+    // Date de fin de réservation (timestamp)
+    public Long reservationEndDate;
 
     public Item(String title,
                 boolean available,
@@ -28,7 +31,8 @@ public class Item {
                 String imageResName,
                 String info,
                 String descriptionResName,
-                String genre) {
+                String genre,
+                Long reservationEndDate) {
         this.title = title;
         this.available = available;
         this.dateAddedEpochMs = dateAddedEpochMs;
@@ -37,5 +41,6 @@ public class Item {
         this.info = info;
         this.descriptionResName = descriptionResName;
         this.genre = genre;
+        this.reservationEndDate = reservationEndDate;
     }
 }
